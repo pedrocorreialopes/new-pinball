@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pinball Brasil — fliperama no navegador</title>
+<meta name="description" content="Pinball Brasil: jogo completo de pinball feito em HTML5, com flippers, bumpers, alvos de queda, multiplicador, bônus, sons e placar de recordes.">
+<meta name="theme-color" content="#05080f">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+  <header class="hud">
+    <div class="hud__stat hud__stat--score">
+      <span class="hud__label">Pontos</span>
+      <strong class="hud__value" id="scoreValue">0</strong>
+    </div>
+    <div class="hud__stat">
+      <span class="hud__label">Bolas</span>
+      <div class="balls" id="ballsValue" aria-label="Bolas restantes"></div>
+    </div>
+    <div class="hud__stat">
+      <span class="hud__label">Bônus</span>
+      <strong class="hud__value hud__value--gold" id="multValue">1×</strong>
+    </div>
+    <div class="hud__tools">
+      <button class="icon-btn" id="soundBtn" type="button" aria-label="Desligar som" aria-pressed="true">🔊</button>
+      <button class="icon-btn" id="pauseBtn" type="button" aria-label="Pausar jogo">⏸</button>
+    </div>
+  </header>
+
+  <main class="stage" id="stage">
+    <div class="frame" id="frame">
+      <canvas id="table" width="440" height="800" role="img" aria-label="Mesa de pinball: flippers, bumpers, alvos e lançadeira"></canvas>
+
+      <p class="save-pill" id="savePill" hidden>Retorno ativo <span id="saveSecs">0s</span></p>
+
+      <div class="overlay" id="overlay">
+        <div class="card">
+          <p class="card__eyebrow" id="cardEyebrow">Fliperama</p>
+          <h1 class="card__title" id="cardTitle">PINBALL</h1>
+          <p class="card__text" id="cardText"></p>
+          <dl class="card__stats" id="cardStats" hidden></dl>
+          <button class="btn" id="cardBtn" type="button">Jogar</button>
+          <ul class="card__keys" id="cardKeys">
+            <li><kbd>←</kbd> ou <kbd>A</kbd> — flipper esquerdo</li>
+            <li><kbd>→</kbd> ou <kbd>D</kbd> — flipper direito</li>
+            <li><kbd>Espaço</kbd> — segure e solte para lançar</li>
+            <li><kbd>P</kbd> pausa · <kbd>M</kbd> liga/desliga o som</li>
+            <li>No celular: toque nos lados da mesa para os flippers</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<script src="js/audio.js"></script>
+<script src="js/table.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
